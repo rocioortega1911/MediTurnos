@@ -4,7 +4,7 @@ from sqlalchemy.orm import declarative_base
 
 # Configuración de conexión asíncrona a MySQL (base de datos: mediturnos)
 DB_USER = os.getenv("DB_USER", "root")
-DB_PASSWORD = os.getenv("DB_PASSWORD", "")  # Poné tu contraseña de MySQL
+DB_PASSWORD = os.getenv("DB_PASSWORD", "Admin123.")  
 DB_HOST = os.getenv("DB_HOST", "localhost")
 DB_PORT = os.getenv("DB_PORT", "3306")
 DB_NAME = os.getenv("DB_NAME", "mediturnos")

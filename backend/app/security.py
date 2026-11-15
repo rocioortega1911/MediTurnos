@@ -14,7 +14,7 @@ from app.models.models import UsuarioModel
 # Configuración JWT
 SECRET_KEY = os.getenv("JWT_SECRET_KEY", "clave_secreta_super_segura_mediturnos_2026")
 ALGORITHM = "HS256"
-ACCESS_TOKEN_EXPIRE_MINUTES = 60
+ACCESS_TOKEN_EXPIRE_MINUTES = 30
 
 # Esquema OAuth2 que habilita el botón "Authorize" en Swagger (/docs)
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")

@@ -1,10 +1,13 @@
+
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, Depends
 from fastapi.middleware.cors import CORSMiddleware
+
 from app.database import engine, Base
 from app.models import models
 from app.routers import auth, especialidad, pacientes, medicos, turnos, reportes
 from app.security import get_current_user, require_roles
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -13,12 +16,14 @@ async def lifespan(app: FastAPI):
     yield
     await engine.dispose()
 
+
 app = FastAPI(
     title="MediTurnos API",
-    description="Backend REST API/FastAPI,con base de datos en MySQL y Seguridad JWT",
+    description="Backend REST API con MySQL, FastAPI y seguridad JWT",
     version="BETA 1.0.0",
     lifespan=lifespan
 )
+
 
 app.add_middleware(
     CORSMiddleware,
@@ -28,35 +33,41 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Router público de Autenticación (Registro y Login)
 
+# Autenticación pública
 app.include_router(auth.router)
 
-# Routers protegidos con JWT (requieren sesión iniciada)
 
+# Módulos protegidos: requieren iniciar sesión
 app.include_router(
     especialidad.router,
     dependencies=[Depends(get_current_user)]
 )
+
 app.include_router(
     pacientes.router,
     dependencies=[Depends(get_current_user)]
 )
+
 app.include_router(
     medicos.router,
     dependencies=[Depends(get_current_user)]
 )
+
 app.include_router(
     turnos.router,
     dependencies=[Depends(get_current_user)]
 )
 
-# Router de Reportes restringido por Rol
 
+# Reportes: solo administrador y recepcionista
 app.include_router(
     reportes.router,
-    dependencies=[Depends(require_roles(["administrador", "recepcionista", "medico"]))]
+    dependencies=[
+        Depends(require_roles(["administrador", "recepcionista"]))
+    ]
 )
+
 
 @app.get("/", tags=["General"])
 async def read_root():
